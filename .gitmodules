@@ -1,0 +1,4 @@
+[submodule "odoo-l10n-ca-payroll"]
+	path = third_party_addons/19.0/odoo-l10n-ca-payroll
+	url = https://github.com/salucianol/odoo-l10n-ca-payroll.git
+	branch = 19.0
