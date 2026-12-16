@@ -6,3 +6,7 @@
 	path = third_party_addons/19.0/odoo-l10n-do-ecf
 	url = https://github.com/salucianol/odoo-l10n-do-ecf.git
 	branch = main
+[submodule "odoo_mates"]
+	path = third_party_addons/19.0/odoo_mates
+	url = https://github.com/odoomates/odooapps.git
+	branch = 19.0
