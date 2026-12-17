@@ -12,12 +12,13 @@ LABEL com.samuelluciano.owner="Samuel A. Luciano Lassis <sa.lassis@gmail.com>" \
 
 COPY odoo-entrypoint.sh /
 COPY third_party_addons/${ODOO_VERSION:-19.0} /mnt/extra-addons
+
+USER root
+
 # The payroll and ECF repos have the module at their root, so their folders (hyphenated repo
 # names) are renamed to the technical module names after the copy.
 RUN mv /mnt/extra-addons/odoo-l10n-ca-payroll /mnt/extra-addons/l10n_ca_payroll \
  && mv /mnt/extra-addons/odoo-l10n-do-ecf /mnt/extra-addons/l10n_do_ecf
-
-USER root
 
 # Windows checkouts turn the entrypoint into CRLF, which bash cannot run.
 RUN sed -i 's/\r$//' /odoo-entrypoint.sh && chmod +x /odoo-entrypoint.sh
