@@ -124,7 +124,6 @@ celerybeat.pid
 # Environments
 .env
 .venv
-env/
 venv/
 ENV/
 env.bak/
@@ -163,3 +162,4 @@ cython_debug/
 
 # Ignore the secrets folder as it contains sensitive information
 secrets*
+.claude-run/out/
