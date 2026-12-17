@@ -1,0 +1,47 @@
+name: odoo-prod
+services:
+  web:
+    image: ${IMAGE}
+    depends_on: [db]
+    ports:
+      # loopback only: the host nginx is the only way in
+      - "127.0.0.1:${HOST_PORT}:8069"
+      - "127.0.0.1:${LONGPOLLING_PORT}:8072"
+    volumes:
+      - type: bind
+        source: ${DATA_PATH}/odoo
+        target: /var/lib/odoo
+      - ./conf/odoo-prod.conf:/etc/odoo/odoo.conf:ro
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: ${ODOO_DB_USER}
+      PASSWORD_FILE: /run/secrets/postgresql_password
+      # empty on purpose: the entrypoint must not pass --database (multi-tenant)
+      DATABASE_NAME: ""
+    secrets:
+      - postgresql_password
+    restart: unless-stopped
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${ODOO_DB_USER}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgresql_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - type: bind
+        source: ${DATA_PATH}/pgdata
+        target: /var/lib/postgresql/data/pgdata
+    secrets:
+      - postgresql_password
+    shm_size: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+secrets:
+  postgresql_password:
+    file: ./secrets/odoo_pg_pass
